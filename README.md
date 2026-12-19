@@ -2,18 +2,13 @@
 
 A local Streamlit application for investigating CSV quality before model training. Ask a question, select an optional target, and a LangChain agent chooses relevant diagnostic tools. Local Python/DuckDB code computes the evidence; an LCEL reporting chain produces a structured report whose findings are validated against those observations.
 
-**Phase 3:** disk-backed analysis for CSVs up to **250 MB (250 MiB / 262,144,000 bytes)** on the measured local setup. Groq-hosted `openai/gpt-oss-120b` is the default model. See [measured results and limits](docs/PHASE3_RESULTS.md).
+Disk-backed analysis supports CSVs up to **250 MiB (262,144,000 bytes)** within the measured local workload. Groq-hosted `openai/gpt-oss-120b` is the default model. See [measured results and limits](docs/PHASE3_RESULTS.md).
 
-## Submission files
+[Recorded demo (6:30, silent)](submission/Phase3_CSV_Data_Quality_Demo.mp4) ·
+[Technical report](submission/Phase3_Technical_Report.pdf) ·
+[Measured results](docs/PHASE3_RESULTS.md)
 
-**Team:** Parthiv Godrihal (I024), Nilay Jain (I029). Start with the [submission package and hand-in checklist](submission/README.md).
-
-| Item | Location | Status |
-| --- | --- | --- |
-| Technical report | [Four-page PDF](submission/Phase3_Technical_Report.pdf) | Complete |
-| Demo | [6:30 silent MP4](submission/Phase3_CSV_Data_Quality_Demo.mp4) and [matched narration](submission/Phase3_Voiceover_Script.md) | Recorded; your voice-over remains |
-| Individual contributions | [Two-page PDF](submission/Individual_Contribution_Statement.pdf) and [Word copy](submission/Individual_Contribution_Statement.docx) | Confirmed responsibility split; signatures remain |
-| Architecture and results | [Documentation index](docs/README.md) | Diagrams, screenshots, sample outputs and measured evidence |
+![Structured diagnosis from the bundled numeric sample](docs/screenshots/phase3/03_numeric_report.jpg)
 
 ## Features
 
@@ -86,7 +81,7 @@ Tool choices can vary between live model runs. The computed statistics are deter
 | `StructuredTool` wrappers | `src/agent/tools.py` |
 | LCEL chain and `PydanticOutputParser` | `src/agent/report_chain.py` |
 
-The eight checks are profile, missing values, full-row duplicates, constant/near-constant columns, eligible high-cardinality columns, IQR outliers, selected-target class imbalance, and Pearson correlation. The agent has six executed checks and twelve attempted events per run by default. Report issues must exactly match tool findings. The LLM writes the summary, interpretation, and proposed next steps; code independently derives the scope caption and failed/skipped/partial-check limitations. Interpretations cite actual tool calls. Validation rejects numeric values absent from supplied observations, with one bounded repair attempt. These checks do not prove every natural-language inference: review the model interpretation against its cited evidence. The report before this update remains in the submission archive.
+The eight checks are profile, missing values, full-row duplicates, constant/near-constant columns, eligible high-cardinality columns, IQR outliers, selected-target class imbalance, and Pearson correlation. The agent has six executed checks and twelve attempted events per run by default. Report issues must exactly match tool findings. The LLM writes the summary, interpretation, and proposed next steps; code independently derives the scope caption and failed/skipped/partial-check limitations. Interpretations cite actual tool calls. Validation rejects numeric values absent from supplied observations, with one bounded repair attempt. These checks do not prove every natural-language inference: review the model interpretation against its cited evidence.
 
 The dataset stays in local app storage. Groq receives the question, schema, target, and aggregate observations, including category labels when relevant. These can still contain sensitive information. Raw row samples are not included in the model context.
 
@@ -128,17 +123,13 @@ The last command uses the configured API and may encounter account rate limits. 
 .\.venv\Scripts\python.exe -m streamlit run scripts/phase3_failure_demo.py --server.port 8504
 ```
 
-## Phase 3 submission
+Built by Parthiv Godrihal and Nilay Jain.
 
-- [Measured implementation results](docs/PHASE3_RESULTS.md) and [work log](docs/PHASE3_WORK_LOG.md)
-- [Architecture](docs/ARCHITECTURE.md) with editable diagram source
-- [Implementation plan and requirement mapping](docs/PHASE3_IMPLEMENTATION_PLAN.md)
-- [Recorded 6:30 silent demo](submission/Phase3_CSV_Data_Quality_Demo.mp4), [matched voice-over script](submission/Phase3_Voiceover_Script.md), and [recording log](docs/VIDEO_RECORDING_2026-10-01.md)
-- [Evaluation, screenshot steps and remaining submission tasks](docs/PHASE3_EVALUATION_AND_SUBMISSION.md)
-- [Technical report](submission/Phase3_Technical_Report.pdf) and editable source in `submission/`
-- [Individual contribution statement PDF](submission/Individual_Contribution_Statement.pdf), [editable Word document](submission/Individual_Contribution_Statement.docx), and [text source](submission/Contribution_Statements.md); responsibility split confirmed, signatures to be completed by each member.
+## Project documentation
 
-The silent video is recorded and checked; add your narration before a narrated course submission. Sign the confirmed contribution statements and complete the actual course feedback form. Instructor feedback, roster and applicable submission instructions require real course information. See the [final package checklist](submission/README.md) and [package verification](docs/evaluation/phase3/submission/README.md). Historical [Phase 2 evidence](docs/PHASE2_PROGRESS.md) and source assignment documents are preserved.
+- [Architecture and data flow](docs/ARCHITECTURE.md)
+- [Measured results and limits](docs/PHASE3_RESULTS.md)
+- [Evaluation evidence and screenshots](docs/README.md)
 
 ## Troubleshooting
 
