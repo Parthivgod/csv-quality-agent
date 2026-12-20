@@ -95,6 +95,8 @@ def test_target_change_clears_old_report_and_invalid_replacement_cleans_dataset(
 
 
 def test_completed_background_run_retains_question_and_selected_target(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "groq")
+    monkeypatch.setenv("GROQ_API_KEY", "test-scripted-model-only")
     monkeypatch.setattr(upload_store, "TEMP_ROOT", tmp_path / "owned")
     original = triage_module.run_triage
     monkeypatch.setattr(triage_module, "run_triage", lambda *args, **kwargs:
